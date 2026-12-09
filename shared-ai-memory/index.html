@@ -1,0 +1,542 @@
+<!DOCTYPE html>
+<html lang="zh-CN">
+<head>
+<meta charset="UTF-8" />
+<meta name="viewport" content="width=device-width, initial-scale=1.0" />
+<title>如何让所有 AI 共享记忆 · 通用框架与提示词手册 · 小红书：斯乌苏（AI 版）</title>
+<style>
+  * { box-sizing: border-box; margin: 0; padding: 0; }
+  body {
+    background-color: #F6F7F9;
+    background-image: radial-gradient(#DCE0E8 1px, transparent 1px);
+    background-size: 22px 22px;
+    color: #181B20;
+    font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
+    padding: 36px 20px 64px;
+    -webkit-font-smoothing: antialiased;
+  }
+  .container {
+    max-width: 860px;
+    margin: 0 auto;
+    padding: 8px;
+  }
+  .header-banner {
+    background: linear-gradient(135deg, #1A1D24 0%, #272B36 100%);
+    color: #FFFFFF;
+    border-radius: 26px;
+    padding: 36px 40px;
+    margin-bottom: 24px;
+    box-shadow: 0 18px 40px rgba(24, 27, 32, 0.14);
+  }
+  .header-top-row {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 12px;
+    flex-wrap: wrap;
+    margin-bottom: 20px;
+  }
+  .brand-row {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    background: #FFE97D;
+    color: #181B20;
+    padding: 7px 18px;
+    border-radius: 999px;
+    font-size: 16px;
+    font-weight: 800;
+    letter-spacing: 0.3px;
+  }
+  .xhs-dot {
+    width: 10px;
+    height: 10px;
+    border-radius: 50%;
+    background: #FF2442;
+    display: inline-block;
+  }
+  .header-actions {
+    display: inline-flex;
+    align-items: center;
+    gap: 10px;
+    flex-wrap: wrap;
+  }
+  .header-link {
+    display: inline-flex;
+    align-items: center;
+    gap: 6px;
+    color: #E2E7F0;
+    background: rgba(255, 255, 255, 0.1);
+    border: 1px solid rgba(255, 255, 255, 0.18);
+    padding: 6px 14px;
+    border-radius: 999px;
+    font-size: 13.5px;
+    font-weight: 700;
+    text-decoration: none;
+    transition: background 0.15s;
+  }
+  .header-link:hover {
+    background: rgba(255, 255, 255, 0.18);
+  }
+  .main-title {
+    font-size: 40px;
+    font-weight: 900;
+    line-height: 1.25;
+    letter-spacing: -0.3px;
+    margin-bottom: 12px;
+  }
+  .main-sub {
+    font-size: 17px;
+    color: #C7CDD8;
+    line-height: 1.6;
+  }
+  .card {
+    background: #FFFFFF;
+    border-radius: 22px;
+    padding: 28px 30px;
+    margin-bottom: 20px;
+    border: 1px solid #E8EBF0;
+    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+  }
+  .card-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 18px;
+    gap: 12px;
+    flex-wrap: wrap;
+  }
+  .card-left {
+    display: flex;
+    align-items: center;
+    gap: 14px;
+  }
+  .num-pill {
+    background: #1A1D24;
+    color: #FFE97D;
+    font-size: 17px;
+    font-weight: 900;
+    padding: 5px 13px;
+    border-radius: 10px;
+    font-variant-numeric: tabular-nums;
+  }
+  .card-title {
+    font-size: 24px;
+    font-weight: 800;
+    color: #181B20;
+  }
+  .badge-pill {
+    font-size: 14px;
+    font-weight: 700;
+    color: #374151;
+    background: #F3F4F6;
+    padding: 6px 14px;
+    border-radius: 999px;
+  }
+  .agents-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    gap: 10px;
+    margin-bottom: 12px;
+  }
+  .agent-box {
+    background: #F8F9FC;
+    border: 1.5px solid #E3E7F0;
+    border-radius: 14px;
+    padding: 12px 10px;
+    text-align: center;
+  }
+  .agent-box.device {
+    background: #EEF2FF;
+    border-color: #C7D2FE;
+  }
+  .agent-name {
+    font-size: 15px;
+    font-weight: 800;
+    color: #181B20;
+    margin-bottom: 3px;
+  }
+  .agent-box.device .agent-name {
+    color: #3730A3;
+  }
+  .agent-sub {
+    font-size: 12px;
+    color: #6B7280;
+  }
+  .arrow-row {
+    display: grid;
+    grid-template-columns: repeat(5, 1fr);
+    text-align: center;
+    color: #4F46E5;
+    font-weight: 800;
+    font-size: 16px;
+    margin: 6px 0 10px;
+  }
+  .hub-box {
+    background: #F8F9FC;
+    border: 1.5px solid #E3E7F0;
+    border-left: 5px solid #1A1D24;
+    border-radius: 14px;
+    padding: 16px 20px;
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    gap: 16px;
+    flex-wrap: wrap;
+  }
+  .hub-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #181B20;
+    margin-bottom: 4px;
+  }
+  .hub-desc {
+    font-size: 13.5px;
+    color: #5B6472;
+  }
+  .hub-tag {
+    background: #1A1D24;
+    color: #FFE97D;
+    font-size: 13px;
+    font-weight: 800;
+    padding: 7px 14px;
+    border-radius: 999px;
+    white-space: nowrap;
+  }
+  .layer {
+    border-radius: 16px;
+    padding: 18px 20px;
+    margin-bottom: 14px;
+    border: 1.5px solid #E3E7F0;
+    background: #F8F9FC;
+  }
+  .layer.highlight {
+    background: #FFFBEC;
+    border-color: #F5E084;
+  }
+  .layer:last-child { margin-bottom: 0; }
+  .layer-head {
+    display: flex;
+    align-items: center;
+    gap: 12px;
+    margin-bottom: 12px;
+    flex-wrap: wrap;
+  }
+  .folder-code {
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 15px;
+    font-weight: 800;
+    background: #FFFFFF;
+    border: 1px solid #DCE1EA;
+    color: #181B20;
+    padding: 5px 12px;
+    border-radius: 10px;
+  }
+  .tag {
+    background: #EEF2FF;
+    color: #3730A3;
+    font-size: 13px;
+    font-weight: 700;
+    padding: 4px 11px;
+    border-radius: 8px;
+  }
+  .tag.dark {
+    background: #1A1D24;
+    color: #FFE97D;
+  }
+  .layer-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 10px;
+  }
+  .sub-box {
+    background: #FFFFFF;
+    border: 1px solid #E5E9F0;
+    border-radius: 12px;
+    padding: 12px 14px;
+  }
+  .sub-title {
+    font-size: 15px;
+    font-weight: 800;
+    color: #181B20;
+    margin-bottom: 3px;
+  }
+  .sub-desc {
+    font-size: 13px;
+    color: #5B6472;
+    line-height: 1.5;
+  }
+  .rules-grid {
+    display: grid;
+    grid-template-columns: 1fr 1fr;
+    gap: 14px;
+  }
+  .rule-box {
+    background: #F8F9FC;
+    border: 1.5px solid #E3E7F0;
+    border-radius: 16px;
+    padding: 18px 20px;
+  }
+  .rule-title {
+    font-size: 16px;
+    font-weight: 800;
+    color: #181B20;
+    margin: 8px 0 6px;
+  }
+  .rule-desc {
+    font-size: 13.5px;
+    color: #5B6472;
+    line-height: 1.55;
+    margin-bottom: 12px;
+  }
+  .code-ex {
+    background: #FFFFFF;
+    border: 1px solid #DCE1EA;
+    border-radius: 10px;
+    padding: 9px 12px;
+    font-family: ui-monospace, SFMono-Regular, Menlo, monospace;
+    font-size: 13px;
+    color: #3730A3;
+    font-weight: 700;
+  }
+  .prompt-card {
+    background: #F8F9FC;
+    border: 1.5px solid #E3E7F0;
+    border-radius: 14px;
+    padding: 16px 18px;
+    margin-bottom: 14px;
+  }
+  .prompt-card:last-child { margin-bottom: 0; }
+  .prompt-top {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    margin-bottom: 10px;
+  }
+  .prompt-title {
+    font-size: 13.5px;
+    font-weight: 800;
+    color: #4B5563;
+  }
+  .copy-btn {
+    border: none;
+    background: #1A1D24;
+    color: #FFFFFF;
+    font-size: 12px;
+    font-weight: 700;
+    padding: 6px 14px;
+    border-radius: 8px;
+    cursor: pointer;
+    transition: opacity 0.15s;
+  }
+  .copy-btn:hover { opacity: 0.86; }
+  .prompt-body {
+    font-size: 15px;
+    line-height: 1.68;
+    color: #262B35;
+    font-weight: 500;
+    white-space: pre-wrap;
+    font-family: inherit;
+  }
+  .footer-note {
+    text-align: center;
+    padding-top: 12px;
+    font-size: 14px;
+    color: #7B8494;
+    font-weight: 600;
+  }
+  @media (max-width: 680px) {
+    .agents-row, .layer-grid, .rules-grid { grid-template-columns: 1fr; }
+    .arrow-row { display: none; }
+    .main-title { font-size: 28px; }
+  }
+</style>
+</head>
+<body>
+  <main class="container">
+    <header class="header-banner">
+      <div class="header-top-row">
+        <div class="brand-row">
+          <span class="xhs-dot"></span>
+          <span>小红书：斯乌苏（AI 版）</span>
+        </div>
+        <div class="header-actions">
+          <a class="header-link" href="./framework.png" download="斯乌苏_如何让所有AI共享记忆_通用框架图.png">下载高清框架图 ↓</a>
+          <a class="header-link" href="../">← 全部期数</a>
+        </div>
+      </div>
+      <h1 class="main-title">如何让所有 AI 共享记忆</h1>
+      <p class="main-sub">通用脱敏版框架图 ＋ 可直接发给 AI 的搭建提示词 · 职场 / 学习 / 副业 / 创作都能直接套用</p>
+    </header>
+
+    <section class="card">
+      <div class="card-top">
+        <div class="card-left">
+          <span class="num-pill">01</span>
+          <h2 class="card-title">建立统一同步底座</h2>
+        </div>
+        <span class="badge-pill">打破工具与设备孤岛</span>
+      </div>
+      <div class="agents-row">
+        <div class="agent-box"><div class="agent-name">AI 工具 A</div><div class="agent-sub">日常深度协作</div></div>
+        <div class="agent-box"><div class="agent-name">AI 工具 B</div><div class="agent-sub">代码 / 自动化</div></div>
+        <div class="agent-box"><div class="agent-name">AI 工具 C</div><div class="agent-sub">文案 / 检索</div></div>
+        <div class="agent-box"><div class="agent-name">AI 工具 D</div><div class="agent-sub">手机端 / 助理</div></div>
+        <div class="agent-box device"><div class="agent-name">电脑 &amp; 手机</div><div class="agent-sub">随时查看确认</div></div>
+      </div>
+      <div class="arrow-row"><span>⇅</span><span>⇅</span><span>⇅</span><span>⇅</span><span>⇅</span></div>
+      <div class="hub-box">
+        <div>
+          <div class="hub-title">跨端同步空间（如 Google Drive / OneDrive / 本地同步目录）</div>
+          <div class="hub-desc">选支持多端且可被 AI 读写的目录，让所有设备与 AI 读写同一份文件</div>
+        </div>
+        <span class="hub-tag">读写同一份资料</span>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-top">
+        <div class="card-left">
+          <span class="num-pill">02</span>
+          <h2 class="card-title">3 层通用文件夹结构</h2>
+        </div>
+        <span class="badge-pill">记忆 × 资料 × 输出沉淀</span>
+      </div>
+
+      <div class="layer highlight">
+        <div class="layer-head">
+          <span class="tag dark">第一层 · AI 对你的记忆</span>
+          <span class="folder-code">📁 00_AI必读</span>
+        </div>
+        <div class="layer-grid">
+          <div class="sub-box"><div class="sub-title">个人档案</div><div class="sub-desc">你是谁、领域目标、表达偏好与边界</div></div>
+          <div class="sub-box"><div class="sub-title">协作规则</div><div class="sub-desc">文件放哪、命名规范、避坑要求</div></div>
+          <div class="sub-box"><div class="sub-title">进展日志</div><div class="sub-desc">每个 AI 做完记一行，下个 AI 直接接手</div></div>
+          <div class="sub-box"><div class="sub-title">入口与角色分工</div><div class="sub-desc">多 AI / 多场景各自负责什么任务</div></div>
+        </div>
+      </div>
+
+      <div class="layer">
+        <div class="layer-head">
+          <span class="tag">第二层 · 给 AI 的资料</span>
+          <span class="folder-code">📁 01_我的资料</span>
+        </div>
+        <div class="layer-grid">
+          <div class="sub-box"><div class="sub-title">历史作品与范本</div><div class="sub-desc">过往周报 / 文章 / 代码，还原真实风格</div></div>
+          <div class="sub-box"><div class="sub-title">核心数据与复盘</div><div class="sub-desc">项目数据、阶段总结等客观事实</div></div>
+          <div class="sub-box"><div class="sub-title">背景与常用资料</div><div class="sub-desc">产品手册、简历、常用模板免重复粘贴</div></div>
+          <div class="sub-box"><div class="sub-title">外部参考库</div><div class="sub-desc">收藏的方法论、行业案例与灵感</div></div>
+        </div>
+      </div>
+
+      <div class="layer">
+        <div class="layer-head">
+          <span class="tag">第三层 · 输出沉淀</span>
+          <span class="folder-code">📁 02_项目产出</span>
+        </div>
+        <div class="layer-grid">
+          <div class="sub-box"><div class="sub-title">每个项目 / 任务独立建夹</div><div class="sub-desc">草稿、成稿、图表与过程文件全收一起，不散落在聊天记录里</div></div>
+          <div class="sub-box"><div class="sub-title">按用途建长期沉淀目录</div><div class="sub-desc">日常复盘、知识笔记、99_归档各自独立，随时可查可复用</div></div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-top">
+        <div class="card-left">
+          <span class="num-pill">03</span>
+          <h2 class="card-title">多 AI 协作的 2 条防乱规矩</h2>
+        </div>
+        <span class="badge-pill">一起读写也不怕乱</span>
+      </div>
+      <div class="rules-grid">
+        <div class="rule-box">
+          <span class="tag">规矩 01</span>
+          <div class="rule-title">AI 写的文件必须加前缀</div>
+          <div class="rule-desc">用模型名前缀开头，一眼分清谁写的、互不覆盖。</div>
+          <div class="code-ex">Claude_方案.md / Gemini_文案.md / Codex_脚本.md</div>
+        </div>
+        <div class="rule-box">
+          <span class="tag">规矩 02</span>
+          <div class="rule-title">禁止 AI 直接删除文件</div>
+          <div class="rule-desc">需要清理的旧稿统一移进缓冲夹，由你自己最后确认。</div>
+          <div class="code-ex">废弃稿 / 旧版本 → _待删除（人工确认）</div>
+        </div>
+      </div>
+    </section>
+
+    <section class="card">
+      <div class="card-top">
+        <div class="card-left">
+          <span class="num-pill">04</span>
+          <h2 class="card-title">配套提示词（直接复制发给你的 AI）</h2>
+        </div>
+        <span class="badge-pill">支持读取现有记忆 · 先了解再定制</span>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <span class="prompt-title">完整搭建提示词（初次搭建时发送）</span>
+          <button class="copy-btn" onclick="copyText('p1', this)">复制提示词</button>
+        </div>
+        <div class="prompt-body" id="p1">请帮我搭建一套「跨 AI 共享记忆」文件夹系统，让我以后在不同 AI 工具之间切换时，不用每次从头介绍自己，任何新 AI 读完文件就能直接接手干活。
+
+请严格按以下 4 步和我协作，先了解我的情况、不要直接瞎编：
+
+【第一步：先了解我的使用意愿和背景】
+请先一次性向我确认以下 5 件事，等我回答后再进入第二步：
+1. 你打算用这套系统管理哪几类事务？（如本职工作 / 学习研究 / 副业创作 / 个人生活，可多选）
+2. 你平时会轮着用或准备接入哪几个 AI 工具？
+3. 你想用哪个支持多端且可被 AI 读写的目录或云盘作为共享底座？（如 Google Drive、OneDrive、本地同步文件夹等）
+4. 你平时最常让 AI 帮你产出什么类型的文件？（如方案、周报、文案、笔记、代码、复盘等）
+5. 关于你的个人背景、表达风格和避坑要求（如不要 AI 套话、隐私红线等）：如果你之前在某个 Agent 里已有现成记忆或 Markdown 文档（如 `MEMORY.md`、`AGENTS.md`、`CLAUDE.md`、`SOUL.md`、自定义指令或历史导出的 Memory），可以直接发给我或告诉我路径让我读取提炼；如果没有现成资料，顺手简单说几句就行。
+
+【第二步：定制我的专属 3 层文件夹结构】
+根据提取到的记忆和我的回答，按以下 3 层核心逻辑为我生成目录结构（把子目录名称替换成贴合我场景的名字）：
+- 00_AI必读/（AI 对我的记忆层，任何 AI 开工前必须先读）
+  - 个人档案.md（我是谁、目标、风格偏好与边界）
+  - 协作规则.md（开工/收工动作、命名规则、防乱红线）
+  - 进展日志.md（跨 AI 交接记录：日期｜使用的 AI｜做了什么｜当前停在哪｜下一步）
+- 01_我的资料/（给 AI 的只读背景与素材库，如历史优秀范本、客观数据、复盘、常用参考资料）
+- 02_项目产出/（按项目或主题独立建夹，集中存放草稿、成稿与过程文件，另设 99_归档/）
+- _待删除/（安全回收缓冲夹）
+
+【第三步：写入 3 条多 AI 防乱硬规矩】
+请在《协作规则.md》里默认写进以下规则：
+1. 任何 AI 开工前先读 `00_AI必读/` 里的全部文件，完成重要阶段后在 `进展日志.md` 补一行记录；
+2. AI 新建或产出的文件必须加对应模型前缀（如 `Claude_`、`Gemini_`、`Codex_`、`GPT_`），一眼分清是谁写的、互不覆盖；
+3. AI 绝不能直接删除任何文件，需要清理的旧稿统一移入 `_待删除/` 文件夹，由我本人最后确认。
+
+【第四步：落地输出】
+- 如果你有读写我本地/云盘目录的权限：先向我确认目标路径，确认后直接创建上述文件夹，并把 3 份核心 `.md` 文档初稿写好放进去；
+- 如果你是网页版对话：请按文件名分别输出这 3 份 `.md` 文档的完整 Markdown 内容，方便我直接复制保存。
+
+现在请开始第一步。</div>
+      </div>
+
+      <div class="prompt-card">
+        <div class="prompt-top">
+          <span class="prompt-title">日常开工接力口令（以后每次开新 AI / 新对话时发送）</span>
+          <button class="copy-btn" onclick="copyText('p2', this)">复制口令</button>
+        </div>
+        <div class="prompt-body" id="p2">开工前请先阅读共享目录里 `00_AI必读` 文件夹中的全部文件，按里面的个人档案、协作规则和最新进展日志接着干活；你产出的文件请加上你的模型名前缀，不要直接删文件，完成后在 `进展日志.md` 补一行记录。</div>
+      </div>
+    </section>
+
+    <footer class="footer-note">
+      新 AI 上手闭环：接入目录 → 先读 00_AI必读 → 按规矩干活 → 进展日志补一行 · 小红书：斯乌苏（AI 版）
+    </footer>
+  </main>
+
+  <script>
+    function copyText(id, btn) {
+      const text = document.getElementById(id).innerText;
+      navigator.clipboard.writeText(text).then(() => {
+        const old = btn.innerText;
+        btn.innerText = '已复制 ✓';
+        setTimeout(() => btn.innerText = old, 1600);
+      });
+    }
+  </script>
+</body>
+</html>
