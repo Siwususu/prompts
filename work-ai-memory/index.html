@@ -12,21 +12,21 @@
     background-size: 22px 22px;
     color: #181B20;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", "Hiragino Sans GB", sans-serif;
-    padding: 36px 20px 64px;
+    padding: 32px 20px 56px;
     -webkit-font-smoothing: antialiased;
   }
   .container {
-    max-width: 860px;
+    max-width: 820px;
     margin: 0 auto;
     padding: 8px;
   }
   .header-banner {
     background: linear-gradient(135deg, #1A1D24 0%, #272B36 100%);
     color: #FFFFFF;
-    border-radius: 26px;
-    padding: 36px 40px;
-    margin-bottom: 24px;
-    box-shadow: 0 18px 40px rgba(24, 27, 32, 0.14);
+    border-radius: 24px;
+    padding: 28px 34px;
+    margin-bottom: 18px;
+    box-shadow: 0 14px 32px rgba(24, 27, 32, 0.12);
   }
   .header-top-row {
     display: flex;
@@ -34,7 +34,7 @@
     align-items: center;
     gap: 12px;
     flex-wrap: wrap;
-    margin-bottom: 20px;
+    margin-bottom: 16px;
   }
   .header-actions {
     display: inline-flex;
@@ -49,9 +49,9 @@
     color: #E2E7F0;
     background: rgba(255, 255, 255, 0.1);
     border: 1px solid rgba(255, 255, 255, 0.18);
-    padding: 6px 14px;
+    padding: 5px 13px;
     border-radius: 999px;
-    font-size: 13.5px;
+    font-size: 13px;
     font-weight: 700;
     text-decoration: none;
     transition: background 0.15s;
@@ -62,111 +62,97 @@
   .brand-row {
     display: inline-flex;
     align-items: center;
-    gap: 10px;
+    gap: 8px;
     background: #FFE97D;
     color: #181B20;
-    padding: 7px 18px;
+    padding: 6px 15px;
     border-radius: 999px;
-    font-size: 16px;
+    font-size: 14.5px;
     font-weight: 800;
-    letter-spacing: 0.3px;
+    letter-spacing: 0.2px;
   }
   .xhs-dot {
-    width: 10px;
-    height: 10px;
+    width: 9px;
+    height: 9px;
     border-radius: 50%;
     background: #FF2442;
     display: inline-block;
   }
   .main-title {
-    font-size: 38px;
+    font-size: 34px;
     font-weight: 900;
     line-height: 1.25;
     letter-spacing: -0.3px;
-    margin-bottom: 12px;
+    margin-bottom: 8px;
   }
   .main-sub {
-    font-size: 17px;
+    font-size: 15.5px;
     color: #C7CDD8;
-    line-height: 1.65;
+    line-height: 1.5;
   }
   .card {
     background: #FFFFFF;
-    border-radius: 22px;
-    padding: 28px 30px;
-    margin-bottom: 20px;
+    border-radius: 20px;
+    padding: 24px 26px;
+    margin-bottom: 16px;
     border: 1px solid #E8EBF0;
-    box-shadow: 0 8px 24px rgba(15, 23, 42, 0.04);
+    box-shadow: 0 6px 20px rgba(15, 23, 42, 0.04);
   }
   .card-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 18px;
+    margin-bottom: 16px;
     gap: 12px;
     flex-wrap: wrap;
   }
   .card-left {
     display: flex;
     align-items: center;
-    gap: 14px;
+    gap: 12px;
   }
   .num-pill {
     background: #1A1D24;
     color: #FFE97D;
-    font-size: 16px;
+    font-size: 15px;
     font-weight: 900;
-    padding: 5px 13px;
-    border-radius: 10px;
+    padding: 4px 11px;
+    border-radius: 9px;
     font-variant-numeric: tabular-nums;
   }
   .card-title {
-    font-size: 22px;
+    font-size: 20px;
     font-weight: 800;
     color: #181B20;
-  }
-  .badge {
-    font-size: 13px;
-    font-weight: 700;
-    color: #374151;
-    background: #F3F4F6;
-    padding: 6px 14px;
-    border-radius: 999px;
   }
   .step-grid {
     display: grid;
     grid-template-columns: repeat(3, 1fr);
-    gap: 14px;
+    gap: 12px;
   }
   @media (max-width: 700px) {
     .step-grid { grid-template-columns: 1fr; }
-    .main-title { font-size: 28px; }
+    .main-title { font-size: 26px; }
   }
   .step-box {
     background: #F8F9FC;
-    border: 1.5px solid #E3E7F0;
-    border-radius: 16px;
-    padding: 16px 18px;
-  }
-  .step-kicker {
-    font-size: 12px;
-    font-weight: 800;
-    color: #5B6472;
-    margin-bottom: 6px;
+    border: 1px solid #E5E8F0;
+    border-radius: 14px;
+    padding: 15px 16px;
   }
   .step-head {
-    font-size: 16px;
+    font-size: 15.5px;
     font-weight: 800;
     color: #181B20;
     margin-bottom: 6px;
   }
   .step-desc {
     font-size: 13.5px;
-    line-height: 1.6;
+    line-height: 1.58;
     color: #4B5563;
   }
   .arch-box {
-    border-radius: 16px;
+    border-radius: 14px;
     overflow: hidden;
     border: 1px solid #E5E7EB;
     background: #FFF;
@@ -179,20 +165,20 @@
   }
   .prompt-card {
     background: #F8F9FC;
-    border: 1.5px solid #E3E7F0;
-    border-radius: 16px;
-    padding: 18px 20px;
+    border: 1px solid #E5E8F0;
+    border-radius: 14px;
+    padding: 16px 18px;
   }
   .prompt-top {
     display: flex;
     justify-content: space-between;
     align-items: center;
-    margin-bottom: 12px;
+    margin-bottom: 10px;
   }
   .prompt-title {
-    font-size: 13.5px;
-    font-weight: 800;
-    color: #4B5563;
+    font-size: 13px;
+    font-weight: 700;
+    color: #6B7280;
   }
   .copy-btn {
     border: none;
@@ -200,24 +186,24 @@
     color: #FFFFFF;
     font-size: 12.5px;
     font-weight: 700;
-    padding: 6px 14px;
+    padding: 5px 13px;
     border-radius: 8px;
     cursor: pointer;
     transition: opacity .15s;
   }
   .copy-btn:hover { opacity: 0.85; }
   .prompt-body {
-    font-size: 14px;
-    line-height: 1.72;
+    font-size: 13.8px;
+    line-height: 1.7;
     color: #262B35;
     white-space: pre-wrap;
     font-family: -apple-system, BlinkMacSystemFont, "PingFang SC", "Noto Sans SC", sans-serif;
   }
   .footer-note {
     text-align: center;
-    padding-top: 12px;
-    font-size: 14px;
-    color: #7B8494;
+    padding-top: 8px;
+    font-size: 13.5px;
+    color: #8A93A2;
     font-weight: 600;
   }
   .modal {
@@ -241,33 +227,29 @@
           <a class="header-link" href="./framework.jpg" download="职场版AI共享记忆_工作文件夹结构图.jpg">保存结构图</a>
         </div>
       </div>
-      <h1 class="main-title">职场版 AI 共享记忆 · 完整资料卡</h1>
-      <p class="main-sub">不懂代码也能搭的一套工作文件夹架构 + 收件箱自动分发机制 · 附脱敏结构图与 2 套可直接发给 AI 的提示词</p>
+      <h1 class="main-title">职场版 AI 共享记忆</h1>
+      <p class="main-sub">工作文件夹结构图 ＋ 搭建与整理提示词</p>
     </header>
 
     <article class="card">
       <div class="card-top">
         <div class="card-left">
           <span class="num-pill">01</span>
-          <h2 class="card-title">核心运转逻辑（3 步跑顺）</h2>
+          <h2 class="card-title">3 步运转逻辑</h2>
         </div>
-        <span class="badge">零代码 · 跨电脑通用</span>
       </div>
       <div class="step-grid">
         <div class="step-box">
-          <div class="step-kicker">STEP 01 · 只管放资料</div>
-          <div class="step-head">统一丢进 _收件箱</div>
-          <div class="step-desc">平时不直接在项目对话里发文件，不管项目文档、规则还是各类资料，全部先放进收件箱。</div>
+          <div class="step-head">1. 资料先放收件箱</div>
+          <div class="step-desc">平时不在对话里发文件，所有新资料统一先放进 _收件箱/。</div>
         </div>
         <div class="step-box">
-          <div class="step-kicker">STEP 02 · AI 自动做两步</div>
-          <div class="step-head">自动分发 + 分层回写</div>
-          <div class="step-desc">工作主对话按规则改名归档（旧版进历史版本、绝不误删），同步更新对应「项目卡片」与「背景总览」，并交变更清单。</div>
+          <div class="step-head">2. AI 自动整理归档</div>
+          <div class="step-desc">按规则改名归位（旧版留档不删），同步更新对应「项目卡片」。</div>
         </div>
         <div class="step-box">
-          <div class="step-kicker">STEP 03 · 随时无缝干活</div>
-          <div class="step-head">点开项目对话直接用</div>
-          <div class="step-desc">换电脑或开新对话，读完卡片立刻接上最新进度；中途资料有变动喊「同步一下」，到期直接读卡片出周报。</div>
+          <div class="step-head">3. 换电脑直接干活</div>
+          <div class="step-desc">开新对话读卡片立刻接上进度，中途有更新喊「同步一下」。</div>
         </div>
       </div>
     </article>
@@ -276,12 +258,11 @@
       <div class="card-top">
         <div class="card-left">
           <span class="num-pill">02</span>
-          <h2 class="card-title">工作文件夹完整架构（脱敏示例）</h2>
+          <h2 class="card-title">工作文件夹结构图</h2>
         </div>
-        <span class="badge">可直接发给 AI 参考</span>
       </div>
       <div class="arch-box">
-        <img src="./framework.jpg" alt="我的工作文件夹匿名结构图" onclick="openModal(this.src)" />
+        <img src="./framework.jpg" alt="工作文件夹结构图" onclick="openModal(this.src)" />
       </div>
     </article>
 
@@ -289,45 +270,40 @@
       <div class="card-top">
         <div class="card-left">
           <span class="num-pill">03</span>
-          <h2 class="card-title">提示词一｜一键搭出职场工作文件夹</h2>
+          <h2 class="card-title">提示词一｜搭建工作文件夹</h2>
         </div>
-        <span class="badge">首次搭建用</span>
       </div>
       <div class="prompt-card">
         <div class="prompt-top">
-          <span class="prompt-title">发给你的 AI，回答 3 个问题后自动建目录与模板</span>
+          <span class="prompt-title">发给你的 AI，回答 3 个问题即可自动建目录</span>
           <button class="copy-btn" onclick="copyPrompt('p1', this)">复制提示词</button>
         </div>
-        <div class="prompt-body" id="p1">请帮我在当前工作目录下，搭建一套「职场版 AI 共享记忆」工作文件夹架构（零代码、纯 Markdown 文本，方便跨电脑和不同 AI 共用）。
+        <div class="prompt-body" id="p1">请帮我在当前工作目录下，搭建一套「职场版 AI 共享记忆」工作文件夹（纯 Markdown 文件，方便跨电脑和不同 AI 共用）。
 
-一、请先向我提 3 个简短问题，不要一次问太多：
+一、先向我提 3 个简短问题，不要一次问太多：
 1. 我目前的岗位方向与主要负责范围（脱敏描述即可）；
-2. 我手头正在推进的 2–5 个主要项目名称；
-3. 我有哪些固定周期要交的例行汇报（如周报、月度总结、季度复盘）。
+2. 手头正在推进的 2–5 个主要项目名称；
+3. 有哪些固定周期要做的例行工作（如周报、月报、常规汇总等）。
 
-二、等我回答后，请按以下结构一次性创建目录和初始模板文件：
-- 工作入口.md（说明各目录位置、AI 开工必读顺序）
-- 角色与流程.md（说明分工、交接与文件更新规则）
-- _收件箱/（说明：日常所有新文档、方案、规则先统一暂存这里）
+二、等我回答后，按以下结构一次性建好目录和初始模板：
+- 工作入口.md（各目录位置、AI 开工必读顺序）
+- 角色与流程.md（分工、交接与文件更新规则）
+- _收件箱/（所有新资料先统一暂存这里）
 - 00_AI必读/
-  - 背景总览.md（含：角色职责、当前最高优先级、阶段主线、在跑项目总表、老板近期反复强调的方向与底线）
-  - 协作说明.md（含：沟通偏好、改稿习惯、踩坑反面清单——如数据必须有出处不编造、逐段改稿不顺手重写别处）
-  - 阶段计划.md（当前季度目标与重点排期）
-  - 规则与技能备份.md（保存通用规则与固定口令流程，换 AI 可直接沿用）
-- 01_会议纪要/（按 YYYY-MM 建月度子目录，每月放 1 份「会议要点.md」，仅在公司允许时使用）
-- 02_项目/
-  - 为我提到的每个项目建独立文件夹，内含：
-    - 项目卡片.md（模板含：项目目标、分工、时间线、当前最新版文档、最新进展、待办事项）
-    - 资料/（内含 历史版本/ 子目录）
-    - 输出/（仅放正式交付稿件、报告与图表）
-- 03_例行任务/（按周报/月度总结/季度复盘分别建夹，内含「任务说明与标准.md」与「往期报告/」）
-- 04_公共资料/（存放通用发布规则、操作流程、范文）
-- 99_归档/（存放已结束项目、旧版资料与备份）
+  - 背景总览.md（角色职责、常用工作背景、在跑项目总表）
+  - 协作说明.md（沟通风格、常用文档格式与输出偏好）
+  - 阶段计划.md（近期重点目标与排期）
+  - 规则与技能备份.md（保存通用规则与固定口令，换 AI 可直接沿用）
+- 01_会议纪要/（按 YYYY-MM 建月度子目录，每月 1 份「会议要点.md」，仅在公司允许时使用）
+- 02_项目/（每个项目独立建夹，内含：项目卡片.md、资料/ 及 资料/历史版本/、输出/）
+- 03_例行任务/（按周报、月报等固定任务分别建夹，内含「任务说明与标准.md」与「历史存档/」）
+- 04_公共资料/（通用操作流程、常用模板、参考样例与公共文档）
+- 99_归档/（已结束项目、旧版资料与备份）
 
-三、硬红线规则（写入 工作入口.md 与 规则与技能备份.md）：
-1. 任何情况下绝不直接删除文件，需要清理的统一移至 99_归档/待删除/ 由我确认；
-2. 过程草稿尽量在对话里解决，只有正式交付物才落盘到 输出/；
-3. 区分「事实」与「推断」：AI 推测的内容必须明确标出「推断」，避免后续对话误当事实。</div>
+三、通用规则（写入 工作入口.md 与 规则与技能备份.md）：
+1. 任何情况下绝不直接删文件，需清理的统一移到 99_归档/待删除/ 由我确认；
+2. 临时草稿尽量在对话里完成，正式方案、文档等最终交付物才保存到 输出/；
+3. 区分「事实」与「推断」，AI 推测的内容必须明确标注。</div>
       </div>
     </article>
 
@@ -335,50 +311,48 @@
       <div class="card-top">
         <div class="card-left">
           <span class="num-pill">04</span>
-          <h2 class="card-title">提示词二｜「处理收件箱」+「同步一下」规则</h2>
+          <h2 class="card-title">提示词二｜「处理收件箱」与「同步一下」</h2>
         </div>
-        <span class="badge">存入 00_AI必读</span>
       </div>
       <div class="prompt-card">
         <div class="prompt-top">
           <span class="prompt-title">存入 00_AI必读/规则与技能备份.md，或直接发给工作主对话</span>
           <button class="copy-btn" onclick="copyPrompt('p2', this)">复制提示词</button>
         </div>
-        <div class="prompt-body" id="p2">以下两条是我工作文件夹的固定口令规则，请严格遵守：
+        <div class="prompt-body" id="p2">以下两条是我工作文件夹的固定口令，请严格遵守：
 
-【口令一：处理收件箱】（整理与写操作，适用于工作主对话或每周一上班前定时执行）
-当我说「处理收件箱」时，请按两步自动整理 _收件箱/ 中的全部新文件：
+【口令一：处理收件箱】（整理与更新，适用于工作主对话或定时整理）
+当我说「处理收件箱」时，分两步自动整理 _收件箱/ 里的全部新文件：
 
-第一步：读内容、统一改名并自动分发
-1. 先阅读文件实际内容（不要只看文件名），按 YYYYMMDD_归属_内容概要 统一规范命名；
+第一步：读内容、改名并自动分发
+1. 先读文件实际内容，按 YYYYMMDD_归属_内容概要 统一命名；
 2. 按用途挪到对应目录：
-   - 单个项目的方案、需求、数据 → 02_项目/&lt;对应项目&gt;/资料/
-   - 单项目专会记录（如公司允许）→ 02_项目/&lt;对应项目&gt;/资料/会议/
-   - 跨项目会议记录（如公司允许）→ 01_会议纪要/YYYY-MM/
-   - 周报/月报等周期性材料 → 03_例行任务/&lt;对应任务&gt;/
-   - 通用规范、流程、范文 → 04_公共资料/
-   - 拿不准归属的先留在 _收件箱/，最后问我；遇到全新项目先提议建夹，经我同意后再建；
-3. 版本与防误删红线：同一文档出了新版本，只留最新版在 资料/，旧版自动挪进 资料/历史版本/；绝不直接删除任何原文件。
+   - 单项目方案、需求、数据 → 02_项目/&lt;对应项目&gt;/资料/
+   - 会议记录（如公司允许）→ 跨项目进 01_会议纪要/YYYY-MM/，单项目进对应项目 资料/会议/
+   - 周报、月报等周期材料 → 03_例行任务/&lt;对应任务&gt;/
+   - 通用流程、模板、参考样例 → 04_公共资料/
+   - 拿不准归属的先留在 _收件箱/ 问我；遇到新项目先提议，同意后再建夹；
+3. 同份文档出新版时，只留最新版在 资料/，旧版自动挪进 资料/历史版本/，绝不直接删文件。
 
-第二步：按颗粒度回写记录并汇报变更清单
-1. 会议记录触发时，在当月 会议要点.md 补记关键结论、待办及涉及项目；
-2. 每次有项目新资料，立即更新对应项目的 项目卡片.md（刷新最新状态、时间线、待办，并在顶部注明当前最新版文档及相比上一版的变化；新旧冲突以最新为准）；
-3. 00_AI必读/背景总览.md 保持克制，只有在出现全局级变化时才更新（如主线优先级调整、新开/取消重点项目、老板提出适用于全局的新要求）；
-4. 全部完成后，给我一份精简的《变更清单》：每个文件挪到了哪、改成了什么名、更新了哪些文档的什么内容，以及需要我拍板的待确认项。
+第二步：更新卡片并汇报变更清单
+1. 会议记录触发时，在当月 会议要点.md 补记结论、待办与涉及项目；
+2. 有项目新资料时，更新对应 项目卡片.md（刷新状态、时间线、待办，顶部标明当前最新版及变化）；
+3. 00_AI必读/背景总览.md 保持克制，仅在出现全局变化时更新（如工作重心调整、新开或结束重点项目）；
+4. 整理完给我一份简短的《变更清单》：文件挪到哪、改了什么名、更新了哪张卡、有无待确认项。
 
-【口令二：同步一下】（纯读操作，适用于任意项目对话中途资料更新后）
+【口令二：同步一下】（纯读操作，适用于项目对话中途资料更新后）
 当我说「同步一下」时：
-1. 立即丢弃旧记忆，重新读取最新的 00_AI必读/背景总览.md 与当前项目的 项目卡片.md 及最新版资料；
-2. 先用 3 句话汇报「相比上次发生了什么变化」，再继续当前任务；
-3. 如果遇到云盘文件未同步到本地或路径读不到，必须立刻停下来提醒我，严禁凭旧记忆硬写。</div>
+1. 重读最新的 00_AI必读/背景总览.md、当前项目 项目卡片.md 及最新版资料；
+2. 先用 3 句话汇报相比上次变了什么，再继续干活；
+3. 若云盘文件未同步或读不到，立刻停下提醒我，不凭旧记忆继续输出。</div>
       </div>
     </article>
 
-    <div class="footer-note">小红书：斯乌苏（AI 版）｜整理自用版本，欢迎发给你的 AI 参考搭建</div>
+    <div class="footer-note">小红书：斯乌苏（AI 版）</div>
   </main>
 
   <div id="modal" class="modal" onclick="this.classList.remove('open')">
-    <img id="modalImg" src="" alt="架构图放大预览" />
+    <img id="modalImg" src="" alt="结构图放大预览" />
   </div>
 
 <script>
